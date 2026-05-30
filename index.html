@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Stitches - Custom Ladies Fashion in Qatar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo" onclick="navigateTo('home')">
+                    <span class="logo-text">Luxe Stitches</span>
+                    <span class="logo-sub">Custom Stitching</span>
+                </div>
+                <div class="nav-links">
+                    <a onclick="navigateTo('home')" class="nav-link">Home</a>
+                    <a onclick="navigateTo('booking')" class="nav-link">Book Now</a>
+                    <a onclick="navigateTo('tracking')" class="nav-link">Track Order</a>
+                    <a onclick="navigateTo('admin')" class="nav-link admin-link">Admin</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Your Perfect Dress, Perfectly Stitched</h1>
+                    <p class="hero-subtitle">Bespoke Ladies Fashion in Qatar</p>
+                    <p class="hero-description">From elegant abayas to custom dresses, every stitch is perfected with care</p>
+                    <button class="cta-button" onclick="navigateTo('booking')">Book Your Appointment</button>
+                </div>
+                <div class="hero-image">
+                    <div class="design-element">✨</div>
+                </div>
+            </section>
+
+            <!-- Sample Designs Gallery -->
+            <section class="gallery">
+                <h2 class="section-title">Featured Designs</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="gallery-image">
+                            <img src="saree.png" alt="Indian Saree">
+                        </div>
+                        <h3>Indian Saree</h3>
+                        <p>Traditional elegance with modern style</p>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image">
+                            <img src="abaya.png" alt="Arabic Abaya">
+                        </div>
+                        <h3>Arabic Abaya</h3>
+                        <p>Elegant and sophisticated designs</p>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image">
+                            <img src="shalwar-kameez.png" alt="Pakistani Shalwar Kameez">
+                        </div>
+                        <h3>Pakistani Shalwar Kameez</h3>
+                        <p>Embroidered beauty and craftsmanship</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="how-it-works">
+                <h2 class="section-title">How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Book Your Slot</h3>
+                        <p>Choose your garment type and preferred time slot</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Bring Your Cloth</h3>
+                        <p>Visit us with your fabric and design ideas</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Pickup Ready</h3>
+                        <p>We'll notify you when your dress is perfectly ready</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="contact-preview">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-info">
+                    <p>📍 <strong>Location:</strong> Old Airport Area, Doha</p>
+                    <p>📞 <strong>Phone:</strong> +974 4496 XXXX</p>
+                    <p>💬 <strong>WhatsApp:</strong> Send us a message anytime</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- BOOKING PAGE -->
+        <div id="booking-page" class="page">
+            <div class="booking-container">
+                <h1>Book Your Appointment</h1>
+                
+                <div class="booking-status" id="booking-status"></div>
+                
+                <form id="booking-form" class="booking-form">
+                    <!-- Garment Type -->
+                    <div class="form-group">
+                        <label for="garment-type">What are you stitching? *</label>
+                        <select id="garment-type" required onchange="updateDeadline()">
+                            <option value="">Select garment type</option>
+                            <option value="saree">Indian Saree (5 days)</option>
+                            <option value="abaya">Arabic Abaya (7 days)</option>
+                            <option value="shalwar">Pakistani Shalwar Kameez (6 days)</option>
+                            <option value="custom">Custom Design (7 days)</option>
+                        </select>
+                    </div>
+
+                    <!-- Customer Name -->
+                    <div class="form-group">
+                        <label for="customer-name">Your Name *</label>
+                        <input type="text" id="customer-name" required>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="customer-phone">Phone Number *</label>
+                        <input type="tel" id="customer-phone" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="customer-email">Email (Optional)</label>
+                        <input type="email" id="customer-email">
+                    </div>
+
+                    <!-- Appointment Date -->
+                    <div class="form-group">
+                        <label for="appointment-date">Appointment Date *</label>
+                        <input type="date" id="appointment-date" required min="">
+                    </div>
+
+                    <!-- Time Slot -->
+                    <div class="form-group">
+                        <label for="time-slot">Time Slot *</label>
+                        <select id="time-slot" required>
+                            <option value="">Select time slot</option>
+                            <option value="10:00-12:00">10:00 AM - 12:00 PM</option>
+                            <option value="12:00-14:00">12:00 PM - 2:00 PM</option>
+                            <option value="16:00-18:00">4:00 PM - 6:00 PM</option>
+                            <option value="18:00-20:00">6:00 PM - 8:00 PM</option>
+                        </select>
+                    </div>
+
+                    <!-- Estimated Delivery -->
+                    <div class="form-group">
+                        <label>Estimated Delivery Date</label>
+                        <div id="estimated-delivery" class="delivery-date">Select garment type</div>
+                    </div>
+
+                    <!-- Design Notes -->
+                    <div class="form-group">
+                        <label for="design-notes">Design Details (Optional)</label>
+                        <textarea id="design-notes" placeholder="Describe your design, inspirations, or special requirements..."></textarea>
+                    </div>
+
+                    <!-- Current Orders Info -->
+                    <div class="form-info">
+                        <p><strong>Active Orders Today:</strong> <span id="today-orders">0</span>/5</p>
+                        <p id="booking-warning" style="display:none;" class="warning">⚠️ High demand today - book early for your preferred slot</p>
+                    </div>
+
+                    <button type="submit" class="submit-button" id="submit-btn">Confirm Booking</button>
+                </form>
+
+                <div id="booking-success" class="success-message" style="display:none;">
+                    <h2>✓ Booking Confirmed!</h2>
+                    <p>Your Order ID: <strong id="order-id-display"></strong></p>
+                    <p>Save this ID to track your order</p>
+                    <button onclick="navigateTo('home')" class="secondary-button">Back to Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDER TRACKING PAGE -->
+        <div id="tracking-page" class="page">
+            <div class="tracking-container">
+                <h1>Track Your Order</h1>
+                
+                <div class="tracking-form">
+                    <input type="text" id="tracking-input" placeholder="Enter Phone Number or Order ID">
+                    <button onclick="searchOrder()" class="search-button">Search</button>
+                </div>
+
+                <div id="tracking-result"></div>
+            </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="admin-page" class="page">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h1>Admin Dashboard</h1>
+                    <button onclick="adminLogout()" class="logout-button">Logout</button>
+                </div>
+
+                <div id="admin-login" class="admin-login">
+                    <h2>Admin Login</h2>
+                    <input type="password" id="admin-password" placeholder="Enter admin password">
+                    <button onclick="adminLogin()" class="login-button">Login</button>
+                </div>
+
+                <div id="admin-dashboard" style="display:none;">
+                    <!-- Dashboard Overview -->
+                    <section class="dashboard-section">
+                        <h2>Today's Overview</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number" id="stat-today">0</div>
+                                <div class="stat-label">Orders Today</div>
+                            </div>
+                            <div class="stat-card alert">
+                                <div class="stat-number" id="stat-overdue">0</div>
+                                <div class="stat-label">Overdue Orders</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="stat-due-tomorrow">0</div>
+                                <div class="stat-label">Due Tomorrow</div>
+                            </div>
+                            <div class="stat-card success">
+                                <div class="stat-number" id="stat-ready">0</div>
+                                <div class="stat-label">Ready for Pickup</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Alerts -->
+                    <section class="dashboard-section">
+                        <h2>⚠️ Alerts</h2>
+                        <div id="alerts-container" class="alerts-list">
+                            <p class="no-alerts">No alerts</p>
+                        </div>
+                    </section>
+
+                    <!-- Order Management -->
+                    <section class="dashboard-section">
+                        <h2>Order Management</h2>
+                        <div class="orders-controls">
+                            <input type="text" id="filter-input" placeholder="Search by name, phone, or order ID" class="search-input">
+                            <select id="status-filter" class="status-filter" onchange="filterOrders()">
+                                <option value="">All Orders</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Ready">Ready for Pickup</option>
+                            </select>
+                        </div>
+                        <div class="orders-table-wrapper">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Phone</th>
+                                        <th>Garment</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Settings -->
+                    <section class="dashboard-section">
+                        <h2>Settings</h2>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label for="daily-limit">Daily Order Limit</label>
+                                <input type="number" id="daily-limit" min="1" max="20" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="weekly-limit">Weekly Order Limit</label>
+                                <input type="number" id="weekly-limit" min="1" max="50" value="25">
+                            </div>
+                            <button onclick="saveSettings()" class="save-button">Save Settings</button>
+                        </div>
+                    </section>
+
+                    <!-- Clear Data -->
+                    <section class="dashboard-section">
+                        <h2>Data Management</h2>
+                        <button onclick="exportData()" class="export-button">Export Orders (JSON)</button>
+                        <button onclick="clearAllData()" class="danger-button">Clear All Data</button>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
